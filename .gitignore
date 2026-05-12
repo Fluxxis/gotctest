@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.Python
+
+# Env / db / logs
+.env
+*.db
+*.db-journal
+*.sqlite3
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cloudflared artifacts (if any)
+cloudflared.deb
