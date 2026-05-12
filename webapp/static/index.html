@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OTK Гарант</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>OTK Гарант</h1>
+    <div id="user-badge" class="muted">…</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-view="deals">Мои сделки</button>
+    <button class="tab" data-view="create">Новая сделка</button>
+    <button class="tab" data-view="info">Инфо</button>
+  </nav>
+
+  <main>
+    <section id="view-deals" class="view active">
+      <div id="deals-list" class="list">Загрузка…</div>
+    </section>
+
+    <section id="view-create" class="view">
+      <form id="create-form">
+        <label>Название
+          <input name="title" required minlength="2" maxlength="100" placeholder="Например: Аккаунт Steam" />
+        </label>
+        <label>Описание
+          <textarea name="description" required minlength="5" maxlength="1000" rows="4"
+                    placeholder="Что продаётся, условия, сроки"></textarea>
+        </label>
+        <div class="row">
+          <label class="grow">Сумма
+            <input name="amount" type="number" step="0.01" min="0.01" required placeholder="100" />
+          </label>
+          <label>
+            Валюта
+            <input name="currency" value="USDT" maxlength="10" />
+          </label>
+        </div>
+        <div id="commission-preview" class="muted small"></div>
+        <button type="submit" class="primary">Создать сделку</button>
+      </form>
+    </section>
+
+    <section id="view-info" class="view">
+      <div class="card">
+        <h3>Как это работает</h3>
+        <ol>
+          <li>Продавец создаёт сделку и делится ссылкой с покупателем.</li>
+          <li>Покупатель переводит средства на реквизиты гаранта.</li>
+          <li>Гарант подтверждает оплату. Продавец передаёт товар/услугу.</li>
+          <li>Покупатель подтверждает получение — средства уходят продавцу.</li>
+        </ol>
+        <p>Комиссия сервиса: <b id="info-commission">—</b></p>
+        <p>Реквизиты гаранта: <code id="info-wallet">—</code></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
